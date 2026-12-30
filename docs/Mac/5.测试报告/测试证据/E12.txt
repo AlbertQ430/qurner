@@ -1,0 +1,58 @@
+fixtures=<temp>/scale/books count=1000
+prepared home=<temp>/scale/home books=1000
+coldstart sample=595.7 ms
+coldstart sample=601.1 ms
+coldstart sample=590.1 ms
+coldstart sample=622.0 ms
+coldstart sample=604.3 ms
+coldstart sample=612.1 ms
+coldstart sample=617.4 ms
+coldstart sample=603.2 ms
+coldstart sample=618.2 ms
+coldstart sample=607.1 ms
+[
+  {
+    "label": "coldstart",
+    "unit": "ms",
+    "samples": [
+      595.7,
+      601.1,
+      590.1,
+      622.0,
+      604.3,
+      612.1,
+      617.4,
+      603.2,
+      618.2,
+      607.1
+    ],
+    "p50": 604.3,
+    "p95": 622.0,
+    "threshold": 3000.0,
+    "pass": true
+  },
+  {
+    "label": "search",
+    "unit": "ms",
+    "runs": 10,
+    "rows": 1,
+    "expected_rows": 1,
+    "samples": [
+      0.496666,
+      0.413333,
+      0.431542,
+      0.363375,
+      0.345916,
+      0.34975,
+      0.345375,
+      0.347375,
+      0.344583,
+      0.347459
+    ],
+    "p50": 0.35,
+    "p95": 0.5,
+    "threshold": 200,
+    "pass": true
+  }
+]
+ALL_PASS

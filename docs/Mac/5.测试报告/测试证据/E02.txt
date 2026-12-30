@@ -1,0 +1,575 @@
+   Compiling qurner v0.1.0 (<repo>/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.12s
+     Running unittests src/lib.rs (target/debug/build/epub-core/2779c03d73c716b5/out/epub_core-2779c03d73c716b5)
+
+running 59 tests
+test content::tests::detects_css_remote_resources ... ok
+test content::tests::detects_import_remote_after_css_comment ... ok
+test content::tests::detects_vertical_writing_after_css_string_comment_marker ... ok
+test content::tests::detects_vertical_writing_after_css_string_close_marker ... ok
+test content::tests::detects_remote_url_after_css_comment ... ok
+test content::tests::detects_vertical_writing_after_css_comment ... ok
+test content::tests::detects_quoted_remote_urls ... ok
+test content::tests::detects_vertical_writing_variants ... ok
+test content::tests::handles_escaped_quote_in_css_string ... ok
+test content::tests::handles_non_ascii_css_identifiers_without_panic ... ok
+test content::tests::ignores_regular_reflowable_opf ... ok
+test content::tests::recognizes_ibooks_display_options ... ok
+test content::tests::recognizes_legacy_fixed_layout_meta ... ok
+test content::tests::recognizes_modern_fixed_layout_meta ... ok
+test encryption::tests::detects_font_extensions ... ok
+test content::tests::resets_css_state_between_style_elements ... ok
+test content::tests::keeps_markup_security_checks ... ok
+test encryption::tests::normalizes_leading_slash_and_rejects_traversal ... ok
+test error::tests::codes_have_stable_strings ... ok
+test encryption::tests::recognizes_attribute_orders_quotes_and_namespace_prefixes ... ok
+test content::tests::detects_vertical_writing_after_string_across_chunk_boundary ... ok
+test error::tests::io_error_has_no_resource ... ok
+test error::tests::display_uses_relative_structure_path_only ... ok
+test fingerprint::tests::missing_file_is_file_not_found ... ok
+test fingerprint::tests::directory_is_io_error ... ok
+test fingerprint::tests::read_failure_is_io_error ... ok
+test fingerprint::tests::standard_vectors ... ok
+test parse::tests::classifies_external_toc_hrefs ... ok
+test parse::tests::classifies_image_media_types_case_insensitively ... ok
+test parse::tests::normalizes_labels ... ok
+test parse::tests::normalizes_toc_hrefs ... ok
+test parse::tests::rejects_unsafe_toc_hrefs ... ok
+test path::tests::accepts_and_normalizes_relative_paths ... ok
+test parse::tests::text_count_skips_script_and_style_and_limits_to_body ... ok
+test path::tests::does_not_url_decode_segments ... ok
+test path::tests::rejects_unsafe_paths ... ok
+test path::tests::serializes_as_string ... ok
+test precheck::tests::accepts_valid_mimetype ... ok
+test precheck::tests::ignores_fake_eocd_signature_inside_zip_comment ... ok
+test precheck::tests::rejects_compressed_mimetype ... ok
+test precheck::tests::rejects_duplicate_names ... ok
+test precheck::tests::rejects_missing_or_displaced_mimetype ... ok
+test precheck::tests::rejects_multi_disk_markers ... ok
+test precheck::tests::rejects_oversized_single_entry ... ok
+test content::tests::detects_remote_resource_across_chunk_boundary ... ok
+test precheck::tests::rejects_truncated_or_misaligned_central_directory ... ok
+test precheck::tests::rejects_oversized_total ... ok
+test precheck::tests::rejects_unsafe_names ... ok
+test precheck::tests::rejects_wrong_mimetype_content ... ok
+test precheck::tests::rejects_zip64_marker ... ok
+test tests::crate_is_wired_into_workspace ... ok
+test content::tests::detects_vertical_writing_across_chunk_boundary ... ok
+test content::tests::detects_remote_after_long_whitespace ... ok
+test content::tests::detects_vertical_writing_after_long_whitespace ... ok
+test content::tests::rejects_markup_beyond_scan_limit ... ok
+test fingerprint::tests::matches_one_shot_digest_across_buffer_boundaries ... ok
+test fingerprint::tests::never_requests_more_than_one_mib ... ok
+test precheck::tests::reads_only_tail_and_central_directory_for_large_archive ... ok
+test content::tests::scans_100mb_single_xhtml_epub ... ok
+
+test result: ok. 59 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.33s
+
+     Running tests/content_safety.rs (target/debug/build/epub-core/ff97fab70286fd87/out/content_safety-ff97fab70286fd87)
+
+running 21 tests
+test legacy_fixed_layout_meta_is_rejected ... ok
+test ibooks_fixed_layout_display_options_are_rejected ... ok
+test missing_manifest_xhtml_is_invalid_opf ... ok
+test errors_do_not_expose_remote_urls_or_absolute_paths ... ok
+test external_links_are_not_remote_resources ... ok
+test missing_manifest_css_is_invalid_opf ... ok
+test javascript_urls_are_rejected ... ok
+test event_handler_attributes_are_rejected ... ok
+test local_and_data_uris_are_not_warnings ... ok
+test modern_fixed_layout_is_rejected ... ok
+test remote_font_in_style_attribute_produces_warning ... ok
+test iframe_and_object_are_rejected ... ok
+test remote_import_after_local_import_is_detected ... ok
+test remote_images_produce_one_deduplicated_warning ... ok
+test remote_import_in_style_element_produces_warning ... ok
+test script_element_is_rejected ... ok
+test vertical_writing_in_external_css_is_rejected ... ok
+test vertical_writing_in_inline_style_is_rejected ... ok
+test srcset_and_remote_css_import_produce_warnings ... ok
+test vertical_writing_in_style_element_is_rejected ... ok
+test support::zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/error_model.rs (target/debug/build/epub-core/7b437fe237760481/out/error_model-7b437fe237760481)
+
+running 5 tests
+test stable_codes_are_exposed ... ok
+test error_codes_serialize_as_camel_case ... ok
+test display_for_unsupported_format_variants ... ok
+test io_error_does_not_carry_paths ... ok
+test display_contains_relative_structure_path_and_message ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fingerprint.rs (target/debug/build/epub-core/abac04b0c4f85b3e/out/fingerprint-abac04b0c4f85b3e)
+
+running 4 tests
+test missing_file_error_does_not_leak_path ... ok
+test file_fingerprint_matches_standard_vectors ... ok
+test support::zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+test large_epub_is_unchanged_by_parsing ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.51s
+
+     Running tests/fixtures.rs (target/debug/build/epub-core/7526d85e7d148b81/out/fixtures-7526d85e7d148b81)
+
+running 13 tests
+test css_and_image_fixture_contains_stylesheet_and_png ... ok
+test missing_metadata_fixture_omits_title_author_and_cover ... ok
+test nested_toc_fixture_has_at_least_two_levels ... ok
+test duplicate_entries_fixture_contains_two_same_named_entries ... ok
+test bilingual_fixture_contains_chinese_and_english_text ... ok
+test minimal_epub3_has_nav_property ... ok
+test minimal_epub2_has_ncx_and_opf_v2 ... ok
+test missing_opf_fixture_omits_referenced_package_document ... ok
+test unsafe_paths_fixture_contains_traversal_and_absolute_names ... ok
+test every_fixture_puts_stored_mimetype_first ... ok
+test parsable_fixtures_open_and_expose_stored_mimetype ... ok
+test all_fixture_kinds_have_unique_names_and_build_files ... ok
+test support::zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/m1_acceptance.rs (target/debug/build/epub-core/0118272759de86ac/out/m1_acceptance-0118272759de86ac)
+
+running 6 tests
+test remote_resources_only_warn ... ok
+test source_file_is_unchanged_after_parse ... ok
+test public_json_has_no_paths_urls_or_third_party_types ... ok
+test support::zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+test error_scenarios_are_stable ... ok
+test six_successful_fixtures_parse_completely ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/model_serde.rs (target/debug/build/epub-core/4b5ba17512db00bf/out/model_serde-4b5ba17512db00bf)
+
+running 7 tests
+test manifest_map_type_is_btree_map ... ok
+test new_sets_current_schema_version ... ok
+test warning_resource_href_accepts_relative_path ... ok
+test manifest_serialization_order_is_stable ... ok
+test warning_resource_href_rejects_unsafe_paths ... ok
+test serializes_public_fields_in_camel_case ... ok
+test round_trips_through_json ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parse_epub.rs (target/debug/build/epub-core/7e216c9c8faa82b4/out/parse_epub-7e216c9c8faa82b4)
+
+running 10 tests
+test missing_container_is_rejected_before_rbook ... ok
+test encrypted_content_is_rejected_with_relative_path ... ok
+test unsafe_paths_and_duplicates_are_rejected_before_rbook ... ok
+test missing_opf_maps_to_stable_error ... ok
+test rtl_spine_is_rejected ... ok
+test parsed_book_round_trips_through_json ... ok
+test encrypted_fonts_produce_warning_for_all_xml_styles ... ok
+test support::zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+test maps_metadata_manifest_and_spine_for_six_fixtures ... ok
+test parses_large_epub_with_streaming_precheck ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.85s
+
+     Running tests/public_domain.rs (target/debug/build/epub-core/a829b1d1d6f81f83/out/public_domain-a829b1d1d6f81f83)
+
+running 1 test
+test parses_public_domain_epubs_from_env_dir ... ignored, requires QURNER_TEST_EPUB_DIR
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/resource_read.rs (target/debug/build/epub-core/6b4529c2053fb299/out/resource_read-6b4529c2053fb299)
+
+running 7 tests
+test missing_entry_is_not_found ... ok
+test rejects_crc_corruption ... ok
+test reads_single_entry_only ... ok
+test rejects_declared_size_over_limit ... ok
+test support::zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+test rejects_forged_large_declared_size_before_reading_data ... ok
+test large_epub_reads_only_requested_small_resource ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.93s
+
+     Running tests/toc_cover_weights.rs (target/debug/build/epub-core/5394698a65da4b47/out/toc_cover_weights-5394698a65da4b47)
+
+running 14 tests
+test duplicate_ncx_ids_are_regenerated_and_unique ... ok
+test empty_toc_label_uses_deterministic_fallback ... ok
+test chapter_title_does_not_contribute_to_weight ... ok
+test empty_chapter_uses_byte_length_fallback ... ok
+test chapter_weights_skip_style_noscript_and_template ... ok
+test chapter_weights_count_unicode_characters ... ok
+test nested_nav_keeps_two_levels_without_synthetic_root ... ok
+test custom_schemes_and_protocol_relative_toc_items_are_external ... ok
+test external_toc_items_are_skipped_with_warning ... ok
+test cover_round_trips_through_json ... ok
+test non_image_cover_is_treated_as_missing ... ok
+test unsafe_toc_href_is_rejected ... ok
+test uppercase_cover_mime_is_recognized ... ok
+test support::zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/toc_mapping.rs (target/debug/build/epub-core/fff2ace04d4c8fdd/out/toc_mapping-fff2ace04d4c8fdd)
+
+running 2 tests
+test nested_toc_maps_to_spine_and_fragments ... ok
+test support::zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/library-core/86fb1bb51e39cb1c/out/library_core-86fb1bb51e39cb1c)
+
+running 6 tests
+test keys::tests::search_keys_are_lowercase ... ok
+test keys::tests::formats_utc_rfc3339_with_second_precision ... ok
+test keys::tests::falls_back_for_missing_metadata ... ok
+test keys::tests::sort_keys_are_deterministic ... ok
+test service::tests::source_changed_is_detected_and_not_persisted ... ok
+test service::tests::removed_source_changed_keeps_record_removed ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/bookmarks.rs (target/debug/build/library-core/c2bbac86abd2a593/out/bookmarks-c2bbac86abd2a593)
+
+running 3 tests
+test duplicate_ids_and_transaction_failures_leave_no_partial_rows ... ok
+test corrupt_records_and_removed_books_error_without_writes ... ok
+test stable_order_and_excerpt_truncation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/cover_cache.rs (target/debug/build/library-core/29b53e90b2475df1/out/cover_cache-29b53e90b2475df1)
+
+running 7 tests
+test unwritable_cache_directory_does_not_block_import ... ok
+test import_does_not_modify_original_epub_bytes ... ok
+test duplicate_import_reuses_cache_and_missing_file_stays_null ... ok
+test generates_small_cover_jpeg_with_fingerprint_key ... ok
+test missing_or_corrupt_covers_do_not_block_import ... ok
+test scales_large_covers_to_512_without_upscaling ... ok
+test oversized_cover_source_is_ignored ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+
+     Running tests/import.rs (target/debug/build/library-core/5c5b35ef717f4f8c/out/import-5c5b35ef717f4f8c)
+
+running 8 tests
+test parse_failure_leaves_no_records ... ok
+test concurrent_imports_of_same_file_produce_single_import ... ok
+test same_bytes_different_names_is_duplicate ... ok
+test removed_book_is_reactivated_on_reimport ... ok
+test concurrent_reimport_of_removed_book_is_reactivated_and_duplicate ... ok
+test one_byte_change_creates_new_book ... ok
+test batch_results_keep_input_order ... ok
+test imports_six_valid_fixtures ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/list.rs (target/debug/build/library-core/5823afc3de3322d8/out/list-5823afc3de3322d8)
+
+running 5 tests
+test searches_title_and_author_only ... ok
+test removed_books_are_hidden_from_list ... ok
+test summary_round_trips_through_json ... ok
+test lists_books_with_three_sorts_and_both_directions ... ok
+test thousand_books_query_p95_within_threshold ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/open_book.rs (target/debug/build/library-core/2dd5832ef451c185/out/open_book-2dd5832ef451c185)
+
+running 7 tests
+test rejects_blank_book_id ... ok
+test opens_book_with_toc_defaults_and_initial_position ... ok
+test loads_valid_locator_and_progression ... ok
+test merges_global_and_book_settings ... ok
+test rejects_invalid_persisted_settings ... ok
+test rejects_invalid_locator_and_progression ... ok
+test maps_missing_removed_and_changed_books ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/progress.rs (target/debug/build/library-core/b4edc3ab7781f870/out/progress-b4edc3ab7781f870)
+
+running 2 tests
+test clamps_and_handles_invalid_inputs ... ok
+test computes_prefix_and_intra_chapter_progress ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/settings.rs (target/debug/build/library-core/c0f19489aebcd192/out/settings-c0f19489aebcd192)
+
+running 6 tests
+test rejects_invalid_input_and_removed_books ... ok
+test corrupted_persisted_json_is_storage_error_and_is_not_overwritten ... ok
+test defaults_global_book_and_reset_inheritance ... ok
+test concurrent_patches_merge_without_losing_fields ... ok
+test semantic_corrupt_settings_fail_without_writing ... ok
+test writes_touch_only_settings_tables_and_updated_at ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/build/qurner/1174b1c9bbb8e5ff/out/qurner_lib-1174b1c9bbb8e5ff)
+
+running 21 tests
+test dto::tests::maps_cover_cache_key_to_cover_url ... ok
+test dto::tests::summary_serializes_camel_case ... ok
+test commands::tests::validates_book_id ... ok
+test dto::tests::failed_import_serializes_stable_error ... ok
+test commands::tests::builds_encoded_frame_urls ... ok
+test commands::tests::validates_list_books_input ... ok
+test dto::tests::import_result_uses_basename_only ... ok
+test error::tests::error_round_trips_and_omits_empty_details ... ok
+test error::tests::details_accept_only_scalar_values ... ok
+test error::tests::every_code_has_fixed_chinese_message_without_sensitive_data ... ok
+test error::tests::maps_book_errors ... ok
+test error::tests::maps_every_epub_error_code ... ok
+test error::tests::serializes_details_when_present ... ok
+test error::tests::serializes_all_fourteen_codes ... ok
+test protocol::tests::nonce_fallback_uses_uuid_v4_csprng ... ok
+test protocol::tests::nonce_primary_uses_urandom_bytes ... ok
+test session::tests::fallback_token_has_at_least_128_random_bits ... ok
+test session::tests::session_tokens_are_separate_from_session_ids ... ok
+test commands::tests::validates_paths ... ok
+test commands::tests::finalize_open_cleans_up_session_when_mark_opened_fails ... ok
+test commands::tests::validates_selected_dialog_files ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/qurner/1e496794ba46cd54/out/qurner-1e496794ba46cd54)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m2_commands.rs (target/debug/build/qurner/7b943ac6eea66af4/out/m2_commands-7b943ac6eea66af4)
+
+running 13 tests
+test capabilities_and_dependencies_are_minimal ... ok
+test initialization_fails_when_data_directory_cannot_be_created ... ok
+test initialization_fails_for_corrupted_database ... ok
+test initializes_data_directory_and_database ... ok
+test rejects_invalid_inputs_without_side_effects ... ok
+test initialization_fails_for_newer_schema_version ... ok
+test preserves_paths_with_trailing_spaces ... ok
+test imports_batch_in_order_with_duplicate_and_failures ... ok
+test list_books_sorts_filters_and_serializes ... ok
+test maps_domain_errors_to_stable_codes ... ok
+test imports_single_book_and_reactivates_after_soft_remove ... ok
+test concurrent_queries_and_imports_on_thousand_books ... ok
+test limits_import_jobs_to_two_concurrent_executions ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests/m3_matrix.rs (target/debug/build/qurner/8321f985e5387b0d/out/m3_matrix-8321f985e5387b0d)
+
+running 3 tests
+test css_and_image_fixture_serves_raw_asset_bytes ... ok
+test zip_writer::tests::rejects_more_entries_than_zip_limit - should panic ... ok
+test six_fixture_matrix_serves_spine_and_assets ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/m3_protocol.rs (target/debug/build/qurner/1400a4d18598d141/out/m3_protocol-1400a4d18598d141)
+
+running 13 tests
+test has_no_network_or_plugin_dependencies ... ok
+test accepts_64_hex_tokens_as_unknown_sessions ... ok
+test rejects_invalid_manifest_mime_with_fixed_500 ... ok
+test response_construction_failure_returns_fixed_500 ... ok
+test head_returns_same_headers_and_empty_body ... ok
+test rejects_other_methods_with_allow_header ... ok
+test rejects_unsafe_unlisted_and_directory_paths ... ok
+test registers_epub_protocol_in_mock_runtime ... ok
+test decodes_percent_encoded_non_ascii_paths_once ... ok
+test serves_manifest_resources_with_mime_and_headers ... ok
+test unknown_closed_and_malformed_tokens_are_404 ... ok
+test isolates_concurrent_sessions_with_same_resource_path ... ok
+test rejects_oversized_declared_resource_and_corrupted_entry ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/m3_security.rs (target/debug/build/qurner/ec7fe7f344a68ccc/out/m3_security-ec7fe7f344a68ccc)
+
+running 8 tests
+test orphan_engine_requests_are_404 ... ok
+test non_html_resources_are_not_rewritten ... ok
+test invalid_utf8_html_returns_fixed_500 ... ok
+test non_spine_html_does_not_inject_engine ... ok
+test injects_single_engine_when_head_is_only_in_comment_or_heading ... ok
+test html_responses_use_fresh_nonce_and_inject_single_engine ... ok
+test serves_built_engine_and_rejects_manifest_shadowing ... ok
+test strips_active_content_and_preserves_relative_urls ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/m4_cover.rs (target/debug/build/qurner/756eb53e70d08546/out/m4_cover-756eb53e70d08546)
+
+running 4 tests
+test csp_allows_cover_and_capability_stays_core_default ... ok
+test rejects_methods_and_invalid_keys_with_fixed_errors ... ok
+test serves_get_and_head_with_immutable_jpeg_headers ... ok
+test rejects_missing_non_file_symlink_and_oversized_covers ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m4_dialog.rs (target/debug/build/qurner/886dd81816f43458/out/m4_dialog-886dd81816f43458)
+
+running 3 tests
+test dialog_capability_stays_core_default_only ... ok
+test dialog_plugin_and_select_command_are_registered ... ok
+test dialog_command_does_not_scan_directories_or_log_paths ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m5_commands.rs (target/debug/build/qurner/746a1b90ab366232/out/m5_commands-746a1b90ab366232)
+
+running 6 tests
+test rejects_invalid_input_and_missing_books ... ok
+test close_invalidates_frame_url_and_rejects_repeat ... ok
+test sessions_are_independent ... ok
+test opens_book_with_session_frame_url_toc_and_defaults ... ok
+test removed_books_cannot_be_opened ... ok
+test missing_or_changed_source_returns_stable_errors ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/m5d_settings.rs (target/debug/build/qurner/1f8c848eefd37a22/out/m5d_settings-1f8c848eefd37a22)
+
+running 2 tests
+test settings_commands_reject_invalid_input_and_removed_books ... ok
+test settings_commands_follow_inheritance_and_reset ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/m5e_bookmarks.rs (target/debug/build/qurner/af85222bc7acf787/out/m5e_bookmarks-af85222bc7acf787)
+
+running 2 tests
+test rejects_invalid_sessions_and_locators ... ok
+test creates_lists_and_deletes_bookmarks_per_book ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/m5e_commands.rs (target/debug/build/qurner/a92bba48d90b7e01/out/m5e_commands-a92bba48d90b7e01)
+
+running 2 tests
+test rejects_invalid_sessions_and_locators_without_writing ... ok
+test saves_reading_state_and_upserts_single_row ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/debug/build/reader-model/c755a079fdf599f8/out/reader_model-c755a079fdf599f8)
+
+running 14 tests
+test fingerprint::tests::parse_accepts_uppercase_hex ... ok
+test fingerprint::tests::rejects_wrong_length_and_non_hex ... ok
+test library::tests::serializes_query_with_camel_case ... ok
+test library::tests::sort_enums_round_trip ... ok
+test fingerprint::tests::serializes_as_lowercase_hex_string ... ok
+test library::tests::serializes_summary_with_camel_case ... ok
+test fingerprint::tests::deserialization_rejects_invalid_values ... ok
+test locator::tests::enforces_utf16_quote_limits ... ok
+test locator::tests::rejects_unknown_version_and_invalid_numbers ... ok
+test fingerprint::tests::display_and_parse_round_trip ... ok
+test locator::tests::rejects_unsafe_spine_href ... ok
+test locator::tests::serializes_camel_case_and_round_trips ... ok
+test locator::tests::short_and_empty_quotes_are_allowed ... ok
+test tests::crate_is_wired_into_workspace ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/storage-core/a5557a709a5bceb7/out/storage_core-a5557a709a5bceb7)
+
+running 29 tests
+test books::tests::inserts_finds_reactivates_and_soft_removes ... ok
+test books::tests::sql_injection_text_is_treated_as_search_text ... ok
+test books::tests::records_query_plan_for_list_query ... ok
+test books::tests::reactivate_reports_already_active_and_not_found ... ok
+test books::tests::duplicate_insert_returns_conflict_without_partial_write ... ok
+test open::tests::reads_reading_state_settings_and_app_setting ... ok
+test open::tests::reads_active_book_only ... ok
+test open::tests::marks_opened_and_resets_missing_active ... ok
+test books::tests::removed_books_are_excluded ... ok
+test books::tests::soft_remove_and_reactivate_preserve_personal_data ... ok
+test books::tests::searches_title_and_author_case_insensitively ... ok
+test books::tests::equal_primary_keys_are_ordered_by_id_ascending ... ok
+test books::tests::sorts_by_title_author_and_imported_at_both_directions ... ok
+test schema::tests::failed_migration_rolls_back_without_partial_schema ... ok
+test books::tests::treats_like_wildcards_and_backslashes_as_literals ... ok
+test schema::tests::configures_pragmas ... ok
+test schema::tests::enforces_unique_fingerprint ... ok
+test service::tests::service_is_send_and_sync ... ok
+test schema::tests::rejects_unknown_newer_schema_version ... ok
+test tests::crate_is_wired_into_workspace ... ok
+test schema::tests::migration_is_idempotent_and_reports_version_one ... ok
+test schema::tests::enforces_foreign_keys_and_cascade ... ok
+test schema::tests::creates_all_tables_and_indexes ... ok
+test schema::tests::opens_path_with_chinese_characters_and_spaces ... ok
+test schema::tests::rejects_invalid_lifecycle ... ok
+test service::tests::opens_reports_version_and_shuts_down ... ok
+test service::tests::requests_after_shutdown_return_thread_unavailable ... ok
+test service::tests::shutdown_waits_for_in_flight_work ... ok
+test service::tests::serializes_concurrent_requests_on_worker_thread ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/public_api.rs (target/debug/build/storage-core/44c2cd8ed6e70c3d/out/public_api-44c2cd8ed6e70c3d)
+
+running 6 tests
+test service_is_send_and_sync ... ok
+test opening_a_path_that_is_a_file_fails_cleanly ... ok
+test public_service_opens_reports_version_and_shuts_down ... ok
+test opens_path_with_chinese_characters_and_spaces ... ok
+test shutdown_is_visible_to_cloned_handles ... ok
+test read_only_database_write_failure_leaves_no_partial_record ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/query_perf.rs (target/debug/build/storage-core/963d3f8313caf12d/out/query_perf-963d3f8313caf12d)
+
+running 1 test
+test thousand_books_query_p95 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/soft_remove_persist.rs (target/debug/build/storage-core/e4c5bc169e179cf9/out/soft_remove_persist-e4c5bc169e179cf9)
+
+running 1 test
+test soft_remove_persists_after_reopen ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests epub_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests library_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qurner_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests reader_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests storage_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

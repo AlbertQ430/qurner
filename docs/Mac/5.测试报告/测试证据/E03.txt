@@ -1,0 +1,79 @@
+
+> qurner@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:10438) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 46 tests using 5 workers
+
+(node:10441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10442) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [webkit] › tests/e2e/empty-library.spec.ts:3:1 › 空书库页面显示 Qurner 标题、书库区域与导入入口 (1.0s)
+  ✓   3 [webkit] › tests/e2e/library.spec.ts:163:1 › 书库网格/列表显示封面与占位 (1.2s)
+  ✓   2 [webkit] › tests/e2e/library.spec.ts:241:1 › 排序与方向透传后端参数 (1.2s)
+  ✓   5 [webkit] › tests/e2e/library.spec.ts:212:1 › 默认网格在单本、四本与宽窄窗口下完整显示封面/书名/作者 (1.6s)
+  ✓   1 [webkit] › tests/e2e/library.spec.ts:259:1 › 搜索防抖、无匹配与清除 (1.6s)
+  ✓   7 [webkit] › tests/e2e/library.spec.ts:320:1 › Tab/Enter/Space/Escape 纯键盘主流程 (384ms)
+  ✓   8 [webkit] › tests/e2e/library.spec.ts:304:1 › 1,000 本虚拟滚动保持 DOM 受控并显示最后一项 (402ms)
+  ✓   9 [webkit] › tests/e2e/library.spec.ts:330:1 › 打开书籍进入阅读器并可返回书库 (344ms)
+  ✓  12 [webkit] › tests/e2e/library.spec.ts:410:1 › 恢复 initialLocator 时显示章节与百分比并打开书签抽屉 (359ms)
+  ✓  10 [webkit] › tests/e2e/library.spec.ts:340:1 › 沉浸式隐藏控件、热区显示控件并遵循 Esc 顺序 (428ms)
+  ✓  11 [webkit] › tests/e2e/library.spec.ts:384:1 › 书签抽屉空状态、遮罩与 Esc 关闭 (470ms)
+M3D_WEBKIT M3-F01 ok ready=1 requests=3
+  ✓  13 [webkit] › tests/e2e/library.spec.ts:461:1 › 非法 frame URL 显示错误并可返回书库 (333ms)
+  ✓  15 [webkit] › tests/e2e/m3-matrix.spec.ts:304:3 › M3-F01 loads in WebKit with engine init and assets (206ms)
+M3D_WEBKIT M3-F02 ok ready=1 requests=3
+  ✓  16 [webkit] › tests/e2e/m3-matrix.spec.ts:304:3 › M3-F02 loads in WebKit with engine init and assets (203ms)
+M3D_WEBKIT M3-F04 ok ready=1 requests=3
+  ✓  17 [webkit] › tests/e2e/m3-matrix.spec.ts:304:3 › M3-F04 loads in WebKit with engine init and assets (209ms)
+M3D_WEBKIT M3-F03 ok ready=1 requests=3
+  ✓  18 [webkit] › tests/e2e/m3-matrix.spec.ts:304:3 › M3-F03 loads in WebKit with engine init and assets (218ms)
+M3D_WEBKIT M3-F05 ok ready=1 requests=6
+  ✓  19 [webkit] › tests/e2e/m3-matrix.spec.ts:304:3 › M3-F05 loads in WebKit with engine init and assets (196ms)
+M3D_WEBKIT M3-F06 ok ready=1 requests=3
+  ✓  20 [webkit] › tests/e2e/m3-matrix.spec.ts:304:3 › M3-F06 loads in WebKit with engine init and assets (188ms)
+  ✓  22 [webkit] › tests/e2e/reader-navigation.spec.ts:358:1 › no-referrer 跨 origin iframe 仍完成握手（打包回归） (217ms)
+M3D_TURN_TIMINGS [1,2,1,1,1,1,1,1,2,1,8,8,8,8,8,8,8,8,8,8]
+M3D_TURN_P50 8.00 M3D_TURN_P95 8.00
+  ✓  21 [webkit] › tests/e2e/m3-matrix.spec.ts:377:1 › paged turn-page p95 stays within 150 ms (20 interactions) (293ms)
+  ✓  23 [webkit] › tests/e2e/reader-navigation.spec.ts:380:1 › initialNavigation=fragment 定位到 fragment 元素 (186ms)
+  ✓  24 [webkit] › tests/e2e/reader-navigation.spec.ts:396:1 › 分页模式 fragment 定位到包含目标的页 (181ms)
+  ✓  25 [webkit] › tests/e2e/reader-navigation.spec.ts:412:1 › 分页模式 inline 非列首 fragment 定位到当前页 (191ms)
+  ✓  26 [webkit] › tests/e2e/reader-navigation.spec.ts:429:1 › 分页模式 fragment 在末页附近仍定位到目标页 (194ms)
+  ✓  27 [webkit] › tests/e2e/reader-navigation.spec.ts:445:1 › fragment 不存在时回到章节起点并正常 ready (194ms)
+  ✓  28 [webkit] › tests/e2e/reader-navigation.spec.ts:462:1 › initialNavigation=end 定位到章节末尾 (193ms)
+  ✓  30 [webkit] › tests/e2e/reader-navigation.spec.ts:515:1 › update-settings 即时应用字号与主题且保留图片和特殊颜色 (216ms)
+  ✓  31 [webkit] › tests/e2e/reader-navigation.spec.ts:659:1 › 正文允许选择且 Cmd/Ctrl+C 触发复制事件（剪贴板内容人工验证） (243ms)
+  ✓  29 [webkit] › tests/e2e/reader-navigation.spec.ts:478:1 › 滚动模式左右键滚动一屏，上下键保留原生滚动 (418ms)
+  ✓  33 [webkit] › tests/e2e/reader-navigation.spec.ts:780:1 › 分页模式左右键翻页并跳过交互目标 (301ms)
+  ✓  32 [webkit] › tests/e2e/reader-navigation.spec.ts:761:1 › Meta/Alt 组合键不翻页 (532ms)
+  ✓  34 [webkit] › tests/e2e/reader-pagination.spec.ts:265:1 › paged mode paginates, advances and clamps at boundaries (610ms)
+  ✓  37 [webkit] › tests/e2e/reader-pagination.spec.ts:504:1 › delayed font-ready relayout keeps the locator (167ms)
+  ✓  36 [webkit] › tests/e2e/reader-pagination.spec.ts:453:1 › resize keeps the same locator quote (572ms)
+  ✓  38 [webkit] › tests/e2e/reader-pagination.spec.ts:551:1 › initial locator restores the middle of the chapter (226ms)
+  ✓  35 [webkit] › tests/e2e/reader-pagination.spec.ts:367:1 › scrolling mode turns about one viewport and dedupes boundaries (902ms)
+  ✓  39 [webkit] › tests/e2e/reader-pagination.spec.ts:594:1 › mode switch preserves the locator and go-to jumps back (193ms)
+  ✓  42 [webkit] › tests/e2e/reader-security.spec.ts:179:1 › trusted engine completes the handshake (167ms)
+TURN_PAGE_BENCH {"label":"turn-page","unit":"ms","samples":[1,3,1,1,1,0,0,0,1,1,0,1,0,0,1,1,1,0,1,1],"p50":1,"p95":1,"threshold":150}
+  ✓  41 [webkit] › tests/e2e/reader-pagination.spec.ts:755:1 › benchmark: paged turn-to-page-changed latency (20 samples) (213ms)
+  ✓  40 [webkit] › tests/e2e/reader-pagination.spec.ts:694:1 › missing and cross-spine locators report distinct errors (375ms)
+  ✓  44 [webkit] › tests/e2e/reader-security.spec.ts:219:1 › blocks inline and remote scripts, images and styles (159ms)
+  ✓  43 [webkit] › tests/e2e/reader-security.spec.ts:196:1 › obfuscated links cannot navigate or execute (537ms)
+  ✓  45 [webkit] › tests/e2e/reader-security.spec.ts:239:1 › external links and forms do not navigate (550ms)
+  ✓  46 [webkit] › tests/e2e/reader-security.spec.ts:261:1 › forged messages are ignored and do not break the handshake (657ms)
+M4D_PAGE_RELOAD_MS [105,64,58,61,63]
+M4D_SEARCH_TIMES_MS [167,166,167,167,166,166,167,167,167,166,167,167,166,167,167,167,166,167,167,166]
+M4D_SEARCH_P95_MS 167.00
+  ✓  14 [webkit] › tests/e2e/library.spec.ts:500:1 › 1,000 本页面重载与搜索耗时（WebKit + mock IPC，非进程冷启动） (3.8s)
+  ✓   6 [webkit] › tests/e2e/library.spec.ts:272:1 › 软移除取消、确认与错误保留 (5.0s)
+
+  46 passed (11.0s)

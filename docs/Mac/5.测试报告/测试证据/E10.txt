@@ -1,0 +1,29 @@
+sqlite3 -readonly <isolated-db>
+.headers on
+.mode list
+select title,lifecycle,substr(fingerprint,1,12) as fingerprint_prefix from books order by title;
+select title,global_progression, json_extract(locator_json,'$.textOffset') as textOffset,updated_at from reading_states join books on books.id=book_id;
+select title,mode,font_scale,theme from book_settings join books on books.id=book_id;
+select title,substr(excerpt,1,16) as excerpt_start,created_at from bookmarks join books on books.id=book_id;
+
+[Before quit]
+title|lifecycle|fingerprint_prefix
+山间观测笔记|active|3bc54e0a6a02
+潮汐日记|active|b6d0d00b4303
+title|global_progression|textOffset|updated_at
+潮汐日记|0.6622|3334|2026-12-30T03:55:07.128683Z
+title|mode|font_scale|theme
+潮汐日记||1.1|night
+title|excerpt_start|created_at
+潮汐日记|第 54 段　清晨，沿着溪岸向北|2026-12-30T03:54:48.358969Z
+
+[After reopen]
+title|lifecycle|fingerprint_prefix
+山间观测笔记|active|3bc54e0a6a02
+潮汐日记|active|b6d0d00b4303
+title|global_progression|textOffset|updated_at
+潮汐日记|0.6622|3334|2026-12-30T03:55:40.111458Z
+title|mode|font_scale|theme
+潮汐日记||1.1|night
+title|excerpt_start|created_at
+潮汐日记|第 54 段　清晨，沿着溪岸向北|2026-12-30T03:54:48.358969Z

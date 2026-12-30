@@ -1,0 +1,14 @@
+[SHA-256 before import]
+c9bb46b0feafaaa4dead318da11195aff4b3a016208a2561eb6dfc0ca3fba970  <temp>/books/broken.epub
+3bc54e0a6a02529a5ef48cc49330b786aacaded77845160a256d425fafa5427f  <temp>/books/copy.epub
+3bc54e0a6a02529a5ef48cc49330b786aacaded77845160a256d425fafa5427f  <temp>/books/read0.epub
+b6d0d00b430321c6916462ed92eab983850289294a3534d98c697abd43c4563c  <temp>/books/read1.epub
+
+[SHA-256 after restart]
+c9bb46b0feafaaa4dead318da11195aff4b3a016208a2561eb6dfc0ca3fba970  <temp>/books/broken.epub
+3bc54e0a6a02529a5ef48cc49330b786aacaded77845160a256d425fafa5427f  <temp>/books/copy.epub
+3bc54e0a6a02529a5ef48cc49330b786aacaded77845160a256d425fafa5427f  <temp>/books/read0.epub
+b6d0d00b430321c6916462ed92eab983850289294a3534d98c697abd43c4563c  <temp>/books/read1.epub
+
+[Qurner.app main executable]
+f9c0909abdf0a18785217d8b3f6926e313f527eaafda4fcb5db8004511a515da  target/release/bundle/macos/Qurner.app/Contents/MacOS/qurner
